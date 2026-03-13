@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SME School - Student Holiday Notice</title>
+    <style>
+        :root {
+            --navy-dark: #101D2F;
+            --soft-blue: #D6E4F0;
+            --accent-blue: #3E5C76;
+            --text-black: #1A1A1A;
+            --holiday-red: #B71C1C;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f4f7f9;
+            margin: 0;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* CONFIG PANEL STYLES */
+        .config-panel {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            width: 100%;
+            max-width: 420px;
+            margin-bottom: 20px;
+        }
+
+        h2 { color: var(--navy-dark); font-size: 1.1rem; margin: 0 0 15px 0; border-bottom: 2px solid var(--soft-blue); padding-bottom: 5px; }
+        label { display: block; margin: 10px 0 5px; font-weight: bold; color: #444; font-size: 0.85rem; }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d1d9e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            box-sizing: border-box;
+            background: #fafafa;
+            margin-bottom: 5px;
+        }
+
+        /* THE NOTICE CARD */
+        #notice-card {
+            width: 100%;
+            max-width: 420px;
+            background-color: var(--soft-blue);
+            color: var(--text-black);
+            border-radius: 12px;
+            padding: 35px 25px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #b8c6d4;
+            box-sizing: border-box;
+        }
+
+        .school-name {
+            color: var(--navy-dark);
+            font-size: 1.35rem;
+            margin: 0;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .card-header p { 
+            font-size: 0.75rem; 
+            margin: 5px 0 0; 
+            color: var(--accent-blue); 
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .holiday-tag {
+            background: var(--holiday-red);
+            color: white;
+            display: inline-block;
+            padding: 5px 18px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            margin: 20px 0;
+            letter-spacing: 1px;
+        }
+
+        .directive-header {
+            font-size: 0.8rem;
+            color: var(--navy-dark);
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 10px;
+            border-bottom: 1px double rgba(16, 29, 47, 0.2);
+            display: inline-block;
+            padding-bottom: 2px;
+        }
+
+        .notice-body {
+            font-size: 1.1rem;
+            line-height: 1.5;
+            color: var(--text-black);
+            margin-bottom: 25px;
+        }
+
+        .occasion-box {
+            color: var(--navy-dark);
+            font-weight: 800;
+            display: block;
+            font-size: 1.4rem;
+            margin-top: 15px;
+            padding: 12px;
+            background: rgba(255,255,255,0.5);
+            border: 1px solid rgba(16, 29, 47, 0.1);
+            border-radius: 8px;
+            text-transform: capitalize;
+        }
+
+        .class-highlight {
+            display: block;
+            font-weight: 700;
+            color: var(--holiday-red);
+            margin: 10px 0;
+            text-transform: uppercase;
+        }
+
+        .date-range {
+            display: block;
+            font-weight: 700;
+            margin-top: 10px;
+            color: var(--accent-blue);
+        }
+
+        .reopen-box {
+            background: rgba(255,255,255,0.4);
+            border: 1px dashed var(--accent-blue);
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .footer-signature {
+            margin-top: 25px;
+            border-top: 1px solid rgba(0,0,0,0.1);
+            padding-top: 15px;
+            font-weight: 800;
+            font-size: 1rem;
+            color: var(--navy-dark);
+            text-transform: uppercase;
+        }
+
+        .button-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 100%;
+            max-width: 420px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            border: none;
+            padding: 16px;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .btn-whatsapp { background-color: #25D366; color: white; box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3); }
+        .btn-print { background-color: var(--navy-dark); color: white; }
+
+        /* PRINT STYLES FOR A4 PDF */
+        @media print {
+            body { background-color: white; padding: 0; margin: 0; }
+            .config-panel, .button-group { display: none !important; }
+            
+            #notice-card {
+                max-width: 100%;
+                width: 190mm; /* A4 width minus margins */
+                height: 277mm; /* A4 height minus margins */
+                border: 2px solid var(--navy-dark);
+                box-shadow: none;
+                margin: 0 auto;
+                padding: 40mm 20mm; /* Extra spacing for printed look */
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                border-radius: 0;
+            }
+
+            .school-name { font-size: 2.5rem; }
+            .notice-body { font-size: 1.5rem; }
+            .occasion-box { font-size: 2rem; padding: 20px; }
+            .holiday-tag { padding: 10px 30px; font-size: 1.2rem; }
+            
+            /* Ensure colors print correctly */
+            * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="config-panel">
+        <h2>Holiday Configuration</h2>
+        
+        <label>Occasion (e.g. Eid-ul-Fitr / Diwali)</label>
+        <input type="text" id="occasionInput" placeholder="Enter holiday name" oninput="updateNotice()">
+
+        <label>Applicable Classes</label>
+        <select id="classInput" onchange="updateNotice()">
+            <option value="All Classes">All Classes</option>
+            <option value="Nursery, L.K.G & U.K.G">Nursery, L.K.G & U.K.G</option>
+            <option value="Classes I to X">Classes I to X</option>
+            <option value="Classes I to V">Classes I to V</option>
+            <option value="Classes VI to X">Classes VI to X</option>
+        </select>
+
+        <label>Holiday Start Date</label>
+        <input type="date" id="startDate" oninput="updateNotice()">
+
+        <label>Re-opening Date</label>
+        <input type="date" id="reopenDate" oninput="updateNotice()">
+
+        <div style="display: flex; gap: 10px;">
+            <div style="flex: 1;">
+                <label>Reporting Time</label>
+                <input type="time" id="reportTime" oninput="updateNotice()">
+            </div>
+            <div style="flex: 1;">
+                <label>Dismissal Time</label>
+                <input type="time" id="dismissalTime" oninput="updateNotice()">
+            </div>
+        </div>
+    </div>
+
+    <div id="notice-card">
+        <div class="card-header">
+            <h1 class="school-name">SHEFA'S MODERN ENGLISH SCHOOL</h1>
+            <p>Jamshedpur | UDISE: 20180310696</p>
+        </div>
+
+        <div class="holiday-tag">HOLIDAY NOTICE</div>
+        
+        <div class="notice-body">
+            <div class="directive-header">By Order of School Authority</div><br>
+            Dear Parents/Students,<br>
+            Please note that school shall remain closed for:
+            <span class="class-highlight" id="displayClasses">All Classes</span>
+            on account of:
+            <span class="occasion-box" id="displayOccasion">...</span>
+            <span class="date-range">Effective From: <span id="displayStart">...</span></span>
+            
+            <div class="reopen-box">
+                <p style="font-size: 0.95rem; margin: 0;">The school will re-open on:</p>
+                <strong id="displayReopen" style="color: var(--navy-dark);">...</strong>
+                <div id="timingDisplay" style="display:none; margin-top: 5px; font-size: 0.9rem; color: var(--accent-blue);">
+                    Reporting: <span id="displayReport">...</span> | Dismissal: <span id="displayDismiss">...</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-signature">
+            Principal
+        </div>
+    </div>
+
+    <div class="button-group">
+        <button class="btn btn-whatsapp" onclick="shareWhatsApp()">
+            Share on WhatsApp
+        </button>
+        <button class="btn btn-print" onclick="window.print()">
+            Print to A4 PDF
+        </button>
+    </div>
+
+    <script>
+        function formatTime(timeStr) {
+            if(!timeStr) return "";
+            const [hour, minute] = timeStr.split(':');
+            const h = parseInt(hour);
+            const ampm = h >= 12 ? 'PM' : 'AM';
+            const displayHour = h % 12 || 12;
+            return `${displayHour}:${minute} ${ampm}`;
+        }
+
+        function formatDate(dateStr) {
+            if(!dateStr) return "...";
+            const options = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
+            return new Date(dateStr).toLocaleDateString('en-IN', options);
+        }
+
+        function updateNotice() {
+            const occasion = document.getElementById('occasionInput').value || "...";
+            const classes = document.getElementById('classInput').value;
+            const start = document.getElementById('startDate').value;
+            const reopen = document.getElementById('reopenDate').value;
+            
+            const report = document.getElementById('reportTime').value;
+            const dismissal = document.getElementById('dismissalTime').value;
+
+            document.getElementById('displayOccasion').innerText = occasion;
+            document.getElementById('displayClasses').innerText = classes;
+            document.getElementById('displayStart').innerText = formatDate(start);
+            document.getElementById('displayReopen').innerText = formatDate(reopen);
+
+            const timingDisplay = document.getElementById('timingDisplay');
+            if(report || dismissal) {
+                timingDisplay.style.display = "block";
+                document.getElementById('displayReport').innerText = report ? formatTime(report) : "N/A";
+                document.getElementById('displayDismiss').innerText = dismissal ? formatTime(dismissal) : "N/A";
+            } else {
+                timingDisplay.style.display = "none";
+            }
+        }
+
+        function shareWhatsApp() {
+            const occasion = document.getElementById('displayOccasion').innerText;
+            const classes = document.getElementById('displayClasses').innerText;
+            const start = document.getElementById('displayStart').innerText;
+            const reopen = document.getElementById('displayReopen').innerText;
+            
+            const report = document.getElementById('reportTime').value;
+            const dismissal = document.getElementById('dismissalTime').value;
+
+            let timingText = "";
+            if(report || dismissal) {
+                timingText = `%0A*Reporting:* ${formatTime(report) || 'N/A'}%0A*Dismissal:* ${formatTime(dismissal) || 'N/A'}`;
+            }
+
+            const text = `*SHEFA'S MODERN ENGLISH SCHOOL*%0A_Directive of the School Authority_%0A%0A*HOLIDAY NOTICE*%0A%0ADear Parents/Students,%0APlease note that the school shall remain closed for *${classes}* on account of *${occasion}*.%0A%0A*Closed From:* ${start}%0A%0A*School Re-opens on:* ${reopen}${timingText}%0A%0ABy order,%0A*Principal*`;
+            
+            window.open(`https://wa.me/?text=${text}`, '_blank');
+        }
+    </script>
+</body>
+</html>
